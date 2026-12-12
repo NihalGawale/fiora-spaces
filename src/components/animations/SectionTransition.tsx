@@ -1,0 +1,95 @@
+"use client";
+
+import { useLayoutEffect, useRef } from "react";
+import type { ImageAsset } from "@/data/images";
+import { ImageFrame } from "@/components/ui/ImageFrame";
+import { NaturalGeometry } from "./NaturalGeometry";
+import { registerGsap, whenNear, MQ } from "@/lib/gsap";
+
+interface Props {
+  id: string;
+  number: string;
+  label: string;
+  eyebrow: string;
+  headline: string;
+  image: ImageAsset;
+  /** Image focal point when cropped to the viewport */
+  objectPosition?: string;
+  headingLevel?: "h2";
+}
+
+/**
+ * The threshold into each experience. A pinned (CSS sticky) stage: a small window of the
+ * next space opens as you scroll until the photograph fills the screen and the title arrives.
+ * Without JS / with reduced motion it is simply a full-bleed image with its title.
+ */
+export function SectionTransition({ id, number, label, eyebrow, headline, image, objectPosition }: Props) {
+  const track = useRef<HTMLDivElement>(null);
+  const media = useRef<HTMLDivElement>(null);
+  const photo = useRef<HTMLDivElement>(null);
+  const intro = useRef<HTMLDivElement>(null);
+  const copy = useRef<HTMLDivElement>(null);
+  const geo = useRef<SVGSVGElement>(null);
+
+  useLayoutEffect(() => {
+    const trackEl = track.current;
+    if (!trackEl) return;
+    return whenNear(trackEl, () => {
+    const { gsap } = registerGsap();
+    const mm = gsap.matchMedia();
+    const build = (inset: string) => {
+      const tl = gsap.timeline({
+        defaults: { ease: "none" },
+        scrollTrigger: { trigger: track.current, start: "top top", end: "bottom bottom", scrub: 0.6 },
+      });
+      gsap.set(media.current, { clipPath: inset });
+      tl.to(media.current, { clipPath: "inset(0% 0% 0% 0%)", ease: "power2.inOut", duration: 0.62 }, 0)
+        .fromTo(photo.current, { scale: 1.32 }, { scale: 1, duration: 1 }, 0)
+        .to(intro.current, { opacity: 0, y: -40, duration: 0.3 }, 0.12)
+        .to(geo.current, { rotate: 120, scale: 1.5, opacity: 0, duration: 0.7 }, 0)
+        .fromTo(copy.current, { opacity: 0, y: 48 }, { opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }, 0.62);
+    };
+    mm.add(`${MQ.motion} and ${MQ.desktop}`, () => build("inset(16% 28% 16% 28%)"));
+    mm.add(`${MQ.motion} and ${MQ.mobile}`, () => build("inset(18% 12% 22% 12%)"));
+    return () => mm.revert();
+    });
+  }, []);
+
+  return (
+    <div ref={track} className="relative h-svh motion-safe:h-[190svh] motion-safe:md:h-[240svh]">
+      <div className="sticky top-0 h-svh overflow-hidden bg-ivory">
+        {/* the room title before the image opens */}
+        <div ref={intro} className="absolute inset-0 flex flex-col justify-center px-6 md:px-[8vw]" aria-hidden="true">
+          <span className="font-display text-[clamp(7rem,26vw,22rem)] leading-[0.8] text-olive/10">{number}</span>
+          <span className="eyebrow mt-4 text-olive">{eyebrow}</span>
+        </div>
+
+        <NaturalGeometry
+          ref={geo}
+          count={144}
+          dotMin={0.7}
+          dotMax={3}
+          color="#61530E"
+          accent="#F5AE02"
+          className="absolute -right-[18vmin] top-1/2 size-[70vmin] -translate-y-1/2 text-olive opacity-40"
+        />
+
+        <div ref={media} className="on-image absolute inset-0">
+          <div ref={photo} className="absolute inset-0">
+            <ImageFrame image={image} aspect={false} sizes="100vw" className="absolute inset-0" objectPosition={objectPosition} />
+          </div>
+          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-charcoal/65 via-charcoal/10 to-transparent" />
+          <div ref={copy} className="absolute inset-x-0 bottom-0 px-6 pb-[max(2.5rem,env(safe-area-inset-bottom))] md:px-[8vw] md:pb-[9vh]">
+            <p className="eyebrow mb-4 flex items-center gap-3 text-white">
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-sunflower" />
+              {number} — {label}
+            </p>
+            <h2 id={`${id}-heading`} className="max-w-[16ch] text-[clamp(2.25rem,5.2vw,5rem)] leading-[1.02] text-white">
+              {headline}
+            </h2>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
