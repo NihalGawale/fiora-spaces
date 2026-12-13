@@ -107,7 +107,7 @@ export const images = {
     ...L, caption: "Natural stone", label: "Material Study", tone: "#e0d6c3",
   },
   linen1: {
-    id: "linen-weave-01", src: "/images/materials/linen-weave-01.webp",
+    id: "linen-weave-01", src: "/images/materials/curtain.jpeg",
     alt: "A folded linen weave in oatmeal with an olive fabric edge.",
     ...P, caption: "Linen & wool", label: "Material Study", tone: "#d3c3a3",
   },

@@ -11,9 +11,9 @@ import { scrollToId } from "@/lib/animations";
 
 /**
  * Experience 00 — The Entrance.
- * A full-viewport architectural image held in a thin frame. "Enter experience" opens the
- * frame to the edges, lets a ring of golden-angle seeds bloom across the image, and glides
- * into the first space.
+ * A full-bleed architectural image that covers the whole viewport, edge to edge. "Enter
+ * experience" lets a ring of golden-angle seeds bloom across the image and glides into the
+ * first space.
  */
 export function Entrance() {
   const root = useRef<HTMLElement>(null);
@@ -26,12 +26,10 @@ export function Entrance() {
   useLayoutEffect(() => {
     const { gsap, ScrollTrigger } = registerGsap();
     const mm = gsap.matchMedia();
-    const REST = window.matchMedia(MQ.desktop).matches ? 16 : 10; // px inset of the resting frame (see CSS below)
     mm.add(MQ.motion, () => {
-      // arrival: the frame opens a little, text rises (short — never blocks the page).
-      // Both clip endpoints are explicit 4-value px insets (same unit, same count) so GSAP
-      // interpolates every edge; the resting value matches the CSS frame (16px / 10px).
-      gsap.fromTo(frame.current, { clipPath: `inset(${REST + 56}px ${REST + 56}px ${REST + 56}px ${REST + 56}px round 3px)`, scale: 1.05 }, { clipPath: `inset(${REST}px ${REST}px ${REST}px ${REST}px round 3px)`, scale: 1, duration: 1.4, ease: "power3.out", clearProps: "clipPath,scale" });
+      // arrival: the photograph settles in, text rises (short — never blocks the page).
+      // The image always fills the viewport: there is no clip or inset, so no gap at any edge.
+      gsap.fromTo(frame.current, { scale: 1.05 }, { scale: 1, duration: 1.4, ease: "power3.out", clearProps: "scale" });
       gsap.from(copy.current ? Array.from(copy.current.children) : [], { y: 36, opacity: 0, duration: 1, ease: "power3.out", stagger: 0.1, delay: 0.35, clearProps: "transform,opacity" });
       // as you leave, the photograph drifts and settles
       gsap.to(photo.current, { yPercent: 10, scale: 1.08, ease: "none", scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true } });
@@ -42,7 +40,7 @@ export function Entrance() {
         start: "bottom top",
         onEnter: () => {
           entering.current = false;
-          gsap.set(frame.current, { clearProps: "clipPath,scale" });
+          gsap.set(frame.current, { clearProps: "scale" });
           gsap.set(geo.current, { clearProps: "all" });
         },
       });
@@ -57,21 +55,17 @@ export function Entrance() {
     if (reduce) return scrollToId("living", { duration: 0 });
     entering.current = true;
     const { gsap } = registerGsap();
-    const rest = window.matchMedia(MQ.desktop).matches ? 16 : 10;
     gsap
       .timeline({ defaults: { ease: "power3.inOut" } })
       .to(copy.current, { opacity: 0, y: -30, duration: 0.5, ease: "power2.in" }, 0)
-      .fromTo(frame.current, { clipPath: `inset(${rest}px ${rest}px ${rest}px ${rest}px round 3px)`, scale: 1 }, { clipPath: "inset(0px 0px 0px 0px round 0px)", scale: 1.08, duration: 1.2 }, 0)
+      .fromTo(frame.current, { scale: 1 }, { scale: 1.08, duration: 1.2 }, 0)
       .fromTo(geo.current, { scale: 0.12, opacity: 0.95, rotate: 0 }, { scale: 2.8, opacity: 0, rotate: 80, duration: 1.5, ease: "power2.out" }, 0.05)
       .add(() => scrollToId("living", { duration: 1.5 }), 0.75);
   };
 
   return (
     <section id="entrance" data-chapter="Entrance" aria-labelledby="entrance-heading" className="relative h-svh min-h-[34rem] overflow-hidden bg-ivory">
-      <div
-        ref={frame}
-        className="on-image absolute inset-0 [clip-path:inset(10px_round_3px)] md:[clip-path:inset(16px_round_3px)]"
-      >
+      <div ref={frame} className="on-image absolute inset-0">
         <div ref={photo} className="absolute inset-0">
           <ImageFrame image={images.entrance} aspect={false} preload sizes="100vw" className="absolute inset-0" objectPosition="50% 55%" />
         </div>
