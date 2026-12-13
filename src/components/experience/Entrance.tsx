@@ -26,9 +26,12 @@ export function Entrance() {
   useLayoutEffect(() => {
     const { gsap, ScrollTrigger } = registerGsap();
     const mm = gsap.matchMedia();
+    const REST = window.matchMedia(MQ.desktop).matches ? 16 : 10; // px inset of the resting frame (see CSS below)
     mm.add(MQ.motion, () => {
-      // arrival: the frame opens a little, text rises (short — never blocks the page)
-      gsap.from(frame.current, { clipPath: "inset(9% 9% 9% 9% round 3px)", scale: 1.05, duration: 1.4, ease: "power3.out", clearProps: "clipPath,scale" });
+      // arrival: the frame opens a little, text rises (short — never blocks the page).
+      // Both clip endpoints are explicit 4-value px insets (same unit, same count) so GSAP
+      // interpolates every edge; the resting value matches the CSS frame (16px / 10px).
+      gsap.fromTo(frame.current, { clipPath: `inset(${REST + 56}px ${REST + 56}px ${REST + 56}px ${REST + 56}px round 3px)`, scale: 1.05 }, { clipPath: `inset(${REST}px ${REST}px ${REST}px ${REST}px round 3px)`, scale: 1, duration: 1.4, ease: "power3.out", clearProps: "clipPath,scale" });
       gsap.from(copy.current ? Array.from(copy.current.children) : [], { y: 36, opacity: 0, duration: 1, ease: "power3.out", stagger: 0.1, delay: 0.35, clearProps: "transform,opacity" });
       // as you leave, the photograph drifts and settles
       gsap.to(photo.current, { yPercent: 10, scale: 1.08, ease: "none", scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true } });
@@ -54,10 +57,11 @@ export function Entrance() {
     if (reduce) return scrollToId("living", { duration: 0 });
     entering.current = true;
     const { gsap } = registerGsap();
+    const rest = window.matchMedia(MQ.desktop).matches ? 16 : 10;
     gsap
       .timeline({ defaults: { ease: "power3.inOut" } })
       .to(copy.current, { opacity: 0, y: -30, duration: 0.5, ease: "power2.in" }, 0)
-      .to(frame.current, { clipPath: "inset(0px 0px 0px 0px round 0px)", scale: 1.08, duration: 1.2 }, 0)
+      .fromTo(frame.current, { clipPath: `inset(${rest}px ${rest}px ${rest}px ${rest}px round 3px)`, scale: 1 }, { clipPath: "inset(0px 0px 0px 0px round 0px)", scale: 1.08, duration: 1.2 }, 0)
       .fromTo(geo.current, { scale: 0.12, opacity: 0.95, rotate: 0 }, { scale: 2.8, opacity: 0, rotate: 80, duration: 1.5, ease: "power2.out" }, 0.05)
       .add(() => scrollToId("living", { duration: 1.5 }), 0.75);
   };

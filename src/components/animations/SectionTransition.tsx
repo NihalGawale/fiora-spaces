@@ -37,20 +37,30 @@ export function SectionTransition({ id, number, label, eyebrow, headline, image,
     return whenNear(trackEl, () => {
     const { gsap } = registerGsap();
     const mm = gsap.matchMedia();
-    const build = (inset: string) => {
+    /*
+     * Geometry: the window is defined by FOUR explicit, symmetric insets (top right bottom left,
+     * as % of the stage), so its centre is the stage centre and every edge travels outward
+     * together. Both endpoints are written out in full on purpose — if the start is left to be
+     * read back from the browser it comes back as a shorthand ("inset(16% 28%)"), GSAP then pairs
+     * 2 values against 4 positionally, and only top/right animate while bottom/left snap to 0.
+     *
+     * One timeline, one linear curve: clip window and photo scale share the same span (0 → EXPAND),
+     * so the photograph simply grows. The title arrives after the image has filled the screen.
+     */
+    const EXPAND = 0.75;
+    const build = (y: number, x: number) => {
       const tl = gsap.timeline({
         defaults: { ease: "none" },
         scrollTrigger: { trigger: track.current, start: "top top", end: "bottom bottom", scrub: 0.6 },
       });
-      gsap.set(media.current, { clipPath: inset });
-      tl.to(media.current, { clipPath: "inset(0% 0% 0% 0%)", ease: "power2.inOut", duration: 0.62 }, 0)
-        .fromTo(photo.current, { scale: 1.32 }, { scale: 1, duration: 1 }, 0)
-        .to(intro.current, { opacity: 0, y: -40, duration: 0.3 }, 0.12)
-        .to(geo.current, { rotate: 120, scale: 1.5, opacity: 0, duration: 0.7 }, 0)
-        .fromTo(copy.current, { opacity: 0, y: 48 }, { opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }, 0.62);
+      tl.fromTo(media.current, { clipPath: `inset(${y}% ${x}% ${y}% ${x}%)` }, { clipPath: "inset(0% 0% 0% 0%)", duration: EXPAND }, 0)
+        .fromTo(photo.current, { scale: 1.32 }, { scale: 1, duration: EXPAND }, 0)
+        .to(intro.current, { opacity: 0, duration: 0.3 }, 0)
+        .to(geo.current, { rotate: 120, scale: 1.5, opacity: 0, duration: EXPAND }, 0)
+        .fromTo(copy.current, { opacity: 0, y: 48 }, { opacity: 1, y: 0, duration: 1 - EXPAND, ease: "power2.out" }, EXPAND);
     };
-    mm.add(`${MQ.motion} and ${MQ.desktop}`, () => build("inset(16% 28% 16% 28%)"));
-    mm.add(`${MQ.motion} and ${MQ.mobile}`, () => build("inset(18% 12% 22% 12%)"));
+    mm.add(`${MQ.motion} and ${MQ.desktop}`, () => build(16, 28));
+    mm.add(`${MQ.motion} and ${MQ.mobile}`, () => build(18, 12));
     return () => mm.revert();
     });
   }, []);
