@@ -30,10 +30,10 @@ const P = { width: 1600, height: 2000 } as const; // portrait 4:5
 export const images = {
   entrance: {
     id: "entrance-living",
-    src: "/images/hero/entrance-living.webp",
-    alt: "A warm, sunlit living room with an oak floor, a slatted timber panel, a linen sofa and soft pendant lights.",
-    width: 2400, height: 1500,
-    caption: "Living room study", label: "Design Concept", tone: "#e6d9bf",
+    src: "/images/hero/hero.jpeg",
+    alt: "A spacious living room with cream sofas around a low walnut table, a panelled timber wall, a wooden staircase and glass doors opening to a planted courtyard.",
+    width: 735, height: 473,
+    caption: "Living room study", label: "Design Concept", tone: "#cdbca3",
   },
 
   /* ── Living spaces ─────────────────────────────────────────── */

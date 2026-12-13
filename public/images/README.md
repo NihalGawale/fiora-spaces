@@ -1,6 +1,6 @@
 # Image library
 
-Every file in here is currently a **generated placeholder** (illustrated architectural studies made by
+Apart from `hero/hero.jpeg` (the entrance image, supplied by the studio at 735×473 — swap in a larger original, ideally 2400 px wide or more, when you have one), every file in here is currently a **generated placeholder** (illustrated architectural studies made by
 `scripts/generate-placeholders.mjs`). They are not photographs and not completed projects — the site
 captions them "Design Concept", "Material Study" or "Spatial Exploration" accordingly.
 

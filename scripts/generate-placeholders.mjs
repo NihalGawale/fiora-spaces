@@ -773,7 +773,6 @@ scenes.materialBoard = ({ W = 2400, H = 1600 } = {}) => {
 
 /* ----------------------------------------------------------------- manifest */
 const manifest = [
-  ["hero/entrance-living", scenes.livingHero, { W: 2400, H: 1500 }],
   ["residential/living-room-01", scenes.living02, {}],
   ["residential/bedroom-01", scenes.bedroom, {}],
   ["residential/dining-01", scenes.dining, {}],
