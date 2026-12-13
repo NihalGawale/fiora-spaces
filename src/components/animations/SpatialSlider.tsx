@@ -39,6 +39,16 @@ export function SpatialSlider({ items, label }: Props) {
   const busy = useRef(false);
   const queued = useRef<{ to: number; dir: 1 | -1 } | null>(null);
   const goRef = useRef<(to: number, dir?: 1 | -1) => void>(() => {});
+  const rail = useRef<HTMLOListElement>(null);
+
+  // On mobile the index rail scrolls sideways: keep the active pill in view (no page scroll).
+  useEffect(() => {
+    const el = rail.current;
+    const pill = el?.children[index] as HTMLElement | undefined;
+    if (!el || !pill || el.scrollWidth <= el.clientWidth) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollTo({ left: pill.offsetLeft - (el.clientWidth - pill.offsetWidth) / 2, behavior: reduce ? "auto" : "smooth" });
+  }, [index]);
 
   const go = useCallback(
     (to: number, dir?: 1 | -1) => {
@@ -152,7 +162,7 @@ export function SpatialSlider({ items, label }: Props) {
         </div>
 
         {/* index rail */}
-        <ol className="flex gap-2 overflow-x-auto md:flex-col md:gap-0 md:overflow-visible" aria-label={`${label} index`}>
+        <ol ref={rail} className="scrollbar-none relative -my-1 flex gap-2 overflow-x-auto py-1 md:my-0 md:flex-col md:gap-0 md:overflow-visible md:py-0" aria-label={`${label} index`}>
           {items.map((it, i) => (
             <li key={it.id} className="shrink-0 md:border-t md:border-charcoal/15 md:last:border-b">
               <button
