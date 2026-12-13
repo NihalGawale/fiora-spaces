@@ -30,17 +30,17 @@ const P = { width: 1600, height: 2000 } as const; // portrait 4:5
 export const images = {
   entrance: {
     id: "entrance-living",
-    src: "/images/hero/hero.jpeg",
+    src: "/images/hero/hero1.jpeg",
     alt: "A spacious living room with cream sofas around a low walnut table, a panelled timber wall, a wooden staircase and glass doors opening to a planted courtyard.",
-    width: 735, height: 473,
+    width: 2688, height: 1536,
     caption: "Living room study", label: "Design Concept", tone: "#cdbca3",
   },
 
   /* ── Living spaces ─────────────────────────────────────────── */
   livingThreshold: {
-    id: "dining-01", src: "/images/residential/dining-01.webp",
-    alt: "A dining room with three arched windows, a timber table, olive-green chairs and a row of pendant lights.",
-    ...L, caption: "Dining", label: "Design Concept", tone: "#e4d6b8",
+    id: "living-lounge", src: "/images/residential/residential_interior.jpeg",
+    alt: "A bright family lounge with a grey corner sofa, a patterned rug and an orange pouf, a sculptural pendant light and tall windows onto greenery.",
+    width: 3840, height: 2560, caption: "Lounge", label: "Design Concept", tone: "#c9b9a2",
   },
   living1: {
     id: "living-room-01", src: "/images/residential/living-room-01.webp",
