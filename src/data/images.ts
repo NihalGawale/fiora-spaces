@@ -43,9 +43,9 @@ export const images = {
     width: 3840, height: 2560, caption: "Lounge", label: "Design Concept", tone: "#c9b9a2",
   },
   living1: {
-    id: "living-room-01", src: "/images/residential/living-room-01.webp",
-    alt: "A living room with twin arched windows, a walnut feature wall with open shelving and a low olive sofa.",
-    ...L, caption: "Living room", label: "Design Concept", tone: "#dccdae",
+    id: "living-room-01", src: "/images/residential/living-room-4k.jpeg",
+    alt: "A bright living room with a curved cream bouclé sofa, a stone coffee table, a velvet olive armchair, glass pendant lights and tall windows over a city skyline.",
+    width: 2944, height: 3684, caption: "Living room", label: "Design Concept", tone: "#dcc9a8",
   },
   bedroom1: {
     id: "bedroom-01", src: "/images/residential/bedroom-01.webp",
