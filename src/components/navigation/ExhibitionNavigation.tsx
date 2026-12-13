@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { chapters } from "@/data/experiences";
 import { Wordmark } from "@/components/ui/Wordmark";
 import { Button } from "@/components/ui/Button";
-import { ProgressRosette, ChapterRail } from "./ExperienceProgress";
+import { ProgressRosette } from "./ExperienceProgress";
 import { scrollToId } from "@/lib/animations";
 import { cn } from "@/lib/utils";
 
@@ -115,8 +115,6 @@ export function ExhibitionNavigation() {
           <ProgressRosette className="size-8" />
         </button>
       </header>
-
-      <ChapterRail activeId={active} />
 
       {menu && (
         <div

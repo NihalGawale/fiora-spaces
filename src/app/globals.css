@@ -53,9 +53,32 @@ h3 {
   text-wrap: balance;
 }
 
+/*
+ * Text selection: a soft, earthy olive wash (no yellow) with charcoal text — about 6:1 on ivory
+ * and sand. Over photography (.on-image) and on the charcoal footer (.on-dark) the wash is a
+ * firmer olive with ivory text, so selected white/ivory type stays clearly legible.
+ */
 ::selection {
-  background: var(--color-sunflower);
-  color: var(--color-charcoal);
+  background: rgb(97 83 14 / 0.3);
+  color: #39372f;
+}
+::-moz-selection {
+  background: rgb(97 83 14 / 0.3);
+  color: #39372f;
+}
+.on-image ::selection,
+.on-image::selection,
+.on-dark ::selection,
+.on-dark::selection {
+  background: rgb(97 83 14 / 0.85);
+  color: #f7f4ed;
+}
+.on-image ::-moz-selection,
+.on-image::-moz-selection,
+.on-dark ::-moz-selection,
+.on-dark::-moz-selection {
+  background: rgb(97 83 14 / 0.85);
+  color: #f7f4ed;
 }
 
 /* Visible, brand-consistent focus */

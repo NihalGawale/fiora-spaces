@@ -5,7 +5,7 @@ import { Wordmark } from "@/components/ui/Wordmark";
 export function Footer() {
   const { email, phone, instagram } = siteConfig.contact;
   return (
-    <footer className="bg-charcoal px-6 py-14 text-ivory md:px-[8vw]">
+    <footer className="on-dark bg-charcoal px-6 py-14 text-ivory md:px-[8vw]">
       <div className="grid gap-10 md:grid-cols-12">
         <div className="md:col-span-5">
           <div className="inline-block rounded-full bg-ivory px-5 py-3 text-charcoal"><Wordmark /></div>

@@ -27,7 +27,7 @@ Entrance → **01 Living Spaces** → **02 Working Spaces** → **03 Materials**
 | **Spatial slider** | Working Spaces | One large frame; mask-reveal + layered image movement between spaces. Swipe, ← →, index rail, buttons. |
 | **Image expansion** | every image | Click any photograph: it grows from its thumbnail to fill the viewport (FLIP, transform-only), with prev/next, swipe, Esc, focus trap, focus return. |
 | **Natural geometry** | everywhere, subtly | `NaturalGeometry` draws seeds at the golden angle (137.5°, Vogel’s model) in SVG — entrance bloom, threshold connectors, progress rosette, brand mark, favicon, OG image. No literal flowers. |
-| **Navigation** | always | Floating wordmark (back to start), Explore / About / Contact, a progress rosette that fills with scroll, a chapter rail (xl+), a full-screen menu on mobile. |
+| **Navigation** | always | Floating wordmark (back to start), Explore / About / Contact, a progress rosette that fills with scroll and a full-screen menu on mobile. |
 
 **Mobile is its own experience:** full-bleed portrait thresholds, swipe sequences, a full-screen menu with large touch targets,
 no pinned horizontal scrolling, lighter reveals (parallax is desktop-only).
@@ -46,7 +46,7 @@ src/
                        icon.svg · opengraph-image.tsx · robots.ts · sitemap.ts
   components/
     experience/        Entrance · LivingSpaces · WorkingSpaces · Materials · DesignExplorations · AboutFiora · Contact · Exhibition · Footer
-    navigation/        ExhibitionNavigation · ExperienceProgress (rosette + chapter rail)
+    navigation/        ExhibitionNavigation · ExperienceProgress (progress rosette)
     animations/        SectionTransition · HorizontalGallery · SpatialSlider · ImageExpansion · ImageReveal(Reveal) · Parallax · NaturalGeometry
     ui/                Button · ImageFrame · MinimalCaption · EnquiryForm · EnquiryLink · Wordmark
   data/                site.ts · images.ts · experiences.ts · projects.ts   ← all copy + imagery lives here
