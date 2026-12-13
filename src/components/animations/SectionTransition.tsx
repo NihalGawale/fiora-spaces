@@ -56,11 +56,12 @@ export function SectionTransition({ id, number, label, eyebrow, headline, image,
       tl.fromTo(media.current, { clipPath: `inset(${y}% ${x}% ${y}% ${x}%)` }, { clipPath: "inset(0% 0% 0% 0%)", duration: EXPAND }, 0)
         .fromTo(photo.current, { scale: 1.32 }, { scale: 1, duration: EXPAND }, 0)
         .to(intro.current, { opacity: 0, duration: 0.3 }, 0)
-        .to(geo.current, { rotate: 120, scale: 1.5, opacity: 0, duration: EXPAND }, 0)
+        .to(geo.current, { rotate: 120, scale: 1.5, duration: EXPAND }, 0)
+        .to(geo.current, { opacity: 0, duration: 0.3 }, 0)
         .fromTo(copy.current, { opacity: 0, y: 48 }, { opacity: 1, y: 0, duration: 1 - EXPAND, ease: "power2.out" }, EXPAND);
     };
-    mm.add(`${MQ.motion} and ${MQ.desktop}`, () => build(16, 28));
-    mm.add(`${MQ.motion} and ${MQ.mobile}`, () => build(18, 12));
+    mm.add(`${MQ.motion} and ${MQ.desktop}`, () => build(16, 31));
+    mm.add(`${MQ.motion} and ${MQ.mobile}`, () => build(28, 16));
     return () => mm.revert();
     });
   }, []);
@@ -69,9 +70,10 @@ export function SectionTransition({ id, number, label, eyebrow, headline, image,
     <div ref={track} className="relative h-svh motion-safe:h-[190svh] motion-safe:md:h-[240svh]">
       <div className="sticky top-0 h-svh overflow-hidden bg-ivory">
         {/* the room title before the image opens */}
-        <div ref={intro} className="absolute inset-0 flex flex-col justify-center px-6 md:px-[8vw]" aria-hidden="true">
-          <span className="font-display text-[clamp(7rem,26vw,22rem)] leading-[0.8] text-olive/10">{number}</span>
-          <span className="eyebrow mt-4 text-olive">{eyebrow}</span>
+        <div ref={intro} className="absolute inset-0 flex flex-col justify-between px-6 pb-[11svh] pt-24 md:justify-center md:px-[8vw] md:py-0" aria-hidden="true">
+          {/* on mobile the number sits above the window and the eyebrow below it, so the opening image never covers either */}
+          <span className="font-display text-[5.5rem] leading-[0.8] text-olive/10 md:text-[clamp(6rem,16vw,15rem)]">{number}</span>
+          <span className="eyebrow text-olive md:mt-4 md:max-w-[20vw]">{eyebrow}</span>
         </div>
 
         <NaturalGeometry
@@ -81,7 +83,7 @@ export function SectionTransition({ id, number, label, eyebrow, headline, image,
           dotMax={3}
           color="#61530E"
           accent="#F5AE02"
-          className="absolute -right-[18vmin] top-1/2 size-[70vmin] -translate-y-1/2 text-olive opacity-40"
+          className="absolute right-6 top-24 size-[28vw] text-olive opacity-40 md:-right-[18vmin] md:top-1/2 md:size-[60vmin] md:-translate-y-1/2"
         />
 
         <div ref={media} className="on-image absolute inset-0">
