@@ -151,14 +151,14 @@ export const images = {
 
   /* ── About & contact ───────────────────────────────────────── */
   about: {
-    id: "about-reading-corner-01", src: "/images/brand/about-reading-corner-01.webp",
+    id: "about-reading-corner-01", src: "/images/brand/reading-corner.jpeg",
     alt: "A quiet reading corner with an arched window, two armchairs, a round table and a floor lamp.",
     ...P, caption: "Reading corner", label: "Design Concept", tone: "#dcc9a5",
   },
   contact: {
-    id: "contact-hall-01", src: "/images/brand/contact-hall-01.webp",
-    alt: "A long, sunlit hall lined with glowing arched openings, a timber floor and a single pendant light.",
-    width: 2400, height: 1500,
+    id: "contact-hall-01", src: "/images/brand/contact-hall-4k.jpeg",
+    alt: "A bright lounge with a curved olive-green sofa, two terracotta swivel chairs, a round marble coffee table, abstract framed prints, a large leafy plant, sheer curtains and a polished marble floor.",
+    width: 3840, height: 2160,
     caption: "Hall study", label: "Design Concept", tone: "#e3d2b0",
   },
 } satisfies Record<string, ImageAsset>;
