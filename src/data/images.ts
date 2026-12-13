@@ -38,7 +38,7 @@ export const images = {
 
   /* ── Living spaces ─────────────────────────────────────────── */
   livingThreshold: {
-    id: "living-lounge", src: "/images/residential/residential_interior.jpeg",
+    id: "living-lounge", src: "/images/residential/living-lounge-4k.jpeg",
     alt: "A bright family lounge with a grey corner sofa, a patterned rug and an orange pouf, a sculptural pendant light and tall windows onto greenery.",
     width: 3840, height: 2560, caption: "Lounge", label: "Design Concept", tone: "#c9b9a2",
   },

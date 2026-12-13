@@ -4,7 +4,7 @@
  *
  * This is a high-quality classical resample (Lanczos3) with light JPEG-block smoothing, edge
  * sharpening and a fine film grain. It removes the blocky/blurry look of a stretched small image,
- * but it cannot invent real detail — for genuinely sharp results, supply a larger original.
+ * but it cannot invent real detail. For a sharper result use scripts/upscale-ai.py first, or supply a larger original.
  */
 import sharp from "sharp";
 
