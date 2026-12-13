@@ -88,7 +88,7 @@ export function SectionTransition({ id, number, label, eyebrow, headline, image,
 
         <div ref={media} className="on-image absolute inset-0">
           <div ref={photo} className="absolute inset-0">
-            <ImageFrame image={image} aspect={false} sizes="100vw" className="absolute inset-0" objectPosition={objectPosition} />
+            <ImageFrame image={image} aspect={false} sizes="100vw" quality={90} className="absolute inset-0" objectPosition={objectPosition} />
           </div>
           <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-charcoal/65 via-charcoal/10 to-transparent" />
           <div ref={copy} className="absolute inset-x-0 bottom-0 px-6 pb-[max(2.5rem,env(safe-area-inset-bottom))] md:px-[8vw] md:pb-[9vh]">

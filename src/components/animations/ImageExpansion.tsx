@@ -60,7 +60,13 @@ export function ImageExpansion({ items, index, origin, onIndexChange, onClose }:
     if (!open) return;
     const el = stageRef.current;
     if (!el) return;
-    const measure = () => setStage({ w: el.clientWidth, h: el.clientHeight });
+    // content box: clientWidth/Height include the stage padding, which the photo must not use
+    const measure = () => {
+      const cs = getComputedStyle(el);
+      const w = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      const h = el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      setStage({ w, h });
+    };
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);

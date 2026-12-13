@@ -15,7 +15,7 @@ interface Props {
 
 /** Photo parallax inside a slide, as % of the slide width. Must stay ≤ the overscan below. */
 const PARALLAX = 2.5;
-/** The photo layer is scaled to 1.06 (3% overscan per side) so parallax can never expose the frame. */
+/** The blurred backdrop is overscanned (see the slide markup) so parallax can never expose the frame. */
 const DURATION = 1.15;
 
 const mod = (n: number, m: number) => ((n % m) + m) % m;
@@ -149,8 +149,14 @@ export function SpatialSlider({ items, label }: Props) {
                 onClick={() => setOpen(true)}
                 className="group absolute inset-0 block cursor-zoom-in"
               >
-                <div data-slide-img className="absolute inset-0 scale-[1.06]">
-                  <ImageFrame image={it} aspect={false} hoverZoom sizes="(min-width: 768px) 78vw, 100vw" className="absolute inset-0" />
+                {/* The whole photograph is always shown (contain). Whatever the frame has left over is
+                    filled by a blurred, dimmed copy of the same photo, so nothing is cropped or zoomed
+                    and there are no hard letterbox bars. Only the backdrop is overscanned for parallax. */}
+                <div data-slide-img className="absolute inset-0">
+                  <div aria-hidden="true" className="absolute inset-0 scale-[1.25] blur-2xl brightness-[0.8] saturate-[0.9]">
+                    <ImageFrame image={it} aspect={false} sizes="25vw" className="absolute inset-0" />
+                  </div>
+                  <ImageFrame image={it} aspect={false} fit="contain" sizes="(min-width: 768px) 78vw, 100vw" className="absolute inset-0" />
                 </div>
                 <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-charcoal/55 to-transparent" />
               </button>

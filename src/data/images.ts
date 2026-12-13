@@ -48,61 +48,61 @@ export const images = {
     width: 2944, height: 3684, caption: "Living room", label: "Design Concept", tone: "#dcc9a8",
   },
   bedroom1: {
-    id: "bedroom-01", src: "/images/residential/bedroom-01.webp",
+    id: "bedroom-01", src: "/images/residential/bedroom.jpeg",
     alt: "A calm bedroom with a slatted timber headboard wall, an olive bed throw and daylight from a side window.",
     ...P, caption: "Bedroom", label: "Design Concept", tone: "#d9c6a2",
   },
   kitchen1: {
-    id: "kitchen-01", src: "/images/residential/kitchen-01.webp",
+    id: "kitchen-01", src: "/images/residential/kitchen.jpeg",
     alt: "A kitchen with warm timber cabinetry, a stone-topped island and olive stools beneath pendant lights.",
     ...P, caption: "Kitchen", label: "Design Concept", tone: "#d8c8a6",
   },
   niche1: {
-    id: "shelving-niche-01", src: "/images/residential/shelving-niche-01.webp",
+    id: "shelving-niche-01", src: "/images/residential/shelf-decor.jpeg",
     alt: "A timber shelving niche with ceramics, stacked books and a small arched artwork, lit from above.",
     ...P, caption: "Shelving detail", label: "Design Concept", tone: "#d9c29c",
   },
 
   /* ── Working spaces ────────────────────────────────────────── */
   workingThreshold: {
-    id: "meeting-room-01", src: "/images/commercial/meeting-room-01.webp",
-    alt: "A meeting room with a long table, olive chairs, a timber slat wall and a full-length window on one side.",
-    ...L, caption: "Meeting room", label: "Design Concept", tone: "#cdb68f",
+    id: "meeting-room-01", src: "/images/commercial/commercial-interiors-4k.jpeg",
+    alt: "A boardroom with a long walnut table, black leather chairs, a timber feature wall with a wall-mounted display and glass-walled city views.",
+    width: 3840, height: 2160, caption: "Meeting room", label: "Design Concept", tone: "#cdb68f",
   },
   reception1: {
-    id: "reception-01", src: "/images/commercial/reception-01.webp",
-    alt: "An office reception with a timber-fronted desk, a slatted feature wall and a small lounge corner.",
-    ...L, caption: "Reception", label: "Design Concept", tone: "#d8cbb2",
+    id: "reception-01", src: "/images/commercial/reception-4k.jpeg",
+    alt: "An office reception with a speckled stone-fronted desk, a matching feature wall lit by black pendant lights, timber wall panels and polished marble flooring.",
+    width: 2944, height: 2944, caption: "Reception", label: "Design Concept", tone: "#d8cbb2",
   },
   workspace1: {
-    id: "open-workspace-01", src: "/images/commercial/open-workspace-01.webp",
-    alt: "An open workspace with rows of desks, timber partitions, pendant lights and a bright window wall.",
-    ...L, caption: "Collaborative workspace", label: "Design Concept", tone: "#d6c19b",
+    id: "open-workspace-01", src: "/images/commercial/collaborative-workspace-clean-4k.jpeg",
+    alt: "An open-plan office with rows of timber-topped desks and grey privacy screens, white mesh chairs, long linear lights and an exposed concrete ceiling and columns.",
+    width: 2944, height: 2090, caption: "Collaborative workspace", label: "Design Concept", tone: "#d6c19b",
   },
   office1: {
-    id: "private-office-01", src: "/images/commercial/private-office-01.webp",
-    alt: "A private office with a walnut desk, built-in timber shelving and an arched window.",
-    ...P, caption: "Private office", label: "Design Concept", tone: "#d9c6a0",
+    id: "private-office-01", src: "/images/commercial/private-office-4k.jpeg",
+    alt: "A private office behind a glass partition, with a walnut desk and beige chairs, warm-lit built-in shelving, a looped ceiling light and a lounge armchair.",
+    width: 2944, height: 3924, caption: "Private office", label: "Design Concept", tone: "#d9c6a0",
   },
   lounge1: {
-    id: "collaboration-lounge-01", src: "/images/commercial/collaboration-lounge-01.webp",
-    alt: "A collaboration lounge with an olive feature wall, a yellow banquette and low timber tables.",
-    ...P, caption: "Collaboration lounge", label: "Design Concept", tone: "#cdbf9c",
+    id: "collaboration-lounge-01", src: "/images/commercial/collaboration-lounge-4k.jpeg",
+    alt: "A collaboration lounge with a curved terracotta sofa and pouf, beige armchairs, a round timber table, overlapping coloured disc panels on the wall, black pendant lamps and tall plants.",
+    width: 2944, height: 3784, caption: "Collaboration lounge", label: "Design Concept", tone: "#cdbf9c",
   },
 
   /* ── Materials & details ───────────────────────────────────── */
   materialsThreshold: {
-    id: "oak-planks-01", src: "/images/materials/oak-planks-01.webp",
-    alt: "Close view of oak flooring planks with warm, flowing grain and tight joints.",
-    ...L, caption: "Oak flooring", label: "Material Study", tone: "#bf9460",
+    id: "wooden-flooring-01", src: "/images/materials/wooden-flooring-sharp-4k.jpeg",
+    alt: "A glossy walnut-toned timber floor laid in a mitred, star-like parquet pattern beside a white wall with a pale skirting board and a small timber side table.",
+    width: 3840, height: 3840, caption: "Wooden flooring", label: "Material Study", tone: "#bf9460",
   },
   chevron1: {
-    id: "chevron-01", src: "/images/materials/herringbone-01.webp",
+    id: "chevron-01", src: "/images/materials/wooden-chevron.jpeg",
     alt: "Engineered wood laid in a chevron pattern in warm honey tones.",
     ...P, caption: "Engineered wood · chevron", label: "Material Study", tone: "#c49863",
   },
   stone1: {
-    id: "stone-01", src: "/images/materials/stone-01.webp",
+    id: "stone-01", src: "/images/materials/natural-stone.jpeg",
     alt: "Two book-matched slabs of pale natural stone with soft grey veining.",
     ...L, caption: "Natural stone", label: "Material Study", tone: "#e0d6c3",
   },
@@ -112,14 +112,14 @@ export const images = {
     ...P, caption: "Linen & wool", label: "Material Study", tone: "#d3c3a3",
   },
   joinery1: {
-    id: "fluted-joinery-01", src: "/images/materials/fluted-joinery-01.webp",
+    id: "fluted-joinery-01", src: "/images/materials/joinery.jpeg",
     alt: "Fluted timber joinery with a recessed light line, a brass pull and small objects on a ledge.",
     ...P, caption: "Custom joinery", label: "Material Study", tone: "#b08454",
   },
   brass1: {
-    id: "brass-lighting-01", src: "/images/materials/brass-lighting-01.webp",
-    alt: "Three brass globe pendant lights glowing against a fluted timber wall.",
-    ...L, caption: "Brass lighting", label: "Material Study", tone: "#c9b58c",
+    id: "brass-lighting-01", src: "/images/materials/brass-lighting-4k.jpeg",
+    alt: "Three brass and amber-glass pendant lights hanging above a dining table, against a plain cream wall, with a small vase and a bowl below.",
+    width: 2560, height: 2736, caption: "Brass lighting", label: "Material Study", tone: "#c9b58c",
   },
 
   /* ── Design explorations ───────────────────────────────────── */
