@@ -3,7 +3,7 @@ import { Entrance } from "./Entrance";
 import { LivingSpaces } from "./LivingSpaces";
 import { WorkingSpaces } from "./WorkingSpaces";
 import { Materials } from "./Materials";
-import { DesignExplorations } from "./DesignExplorations";
+// import { DesignExplorations } from "./DesignExplorations";
 import { AboutFiora } from "./AboutFiora";
 import { Contact } from "./Contact";
 import { Footer } from "./Footer";
@@ -18,7 +18,7 @@ export function Exhibition() {
         <LivingSpaces />
         <WorkingSpaces />
         <Materials />
-        <DesignExplorations />
+        {/* <DesignExplorations /> */}
         <AboutFiora />
         <Contact />
       </main>
