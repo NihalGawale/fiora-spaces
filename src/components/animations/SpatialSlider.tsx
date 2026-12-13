@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { ImageAsset } from "@/data/images";
 import { ImageFrame } from "@/components/ui/ImageFrame";
 import { MinimalCaption } from "@/components/ui/MinimalCaption";
@@ -13,48 +13,90 @@ interface Props {
   label: string;
 }
 
+/** Photo parallax inside a slide, as % of the slide width. Must stay ≤ the overscan below. */
+const PARALLAX = 2.5;
+/** The photo layer is scaled to 1.06 (3% overscan per side) so parallax can never expose the frame. */
+const DURATION = 1.15;
+
+const mod = (n: number, m: number) => ((n % m) + m) % m;
+
 /**
- * Working Spaces: one large frame, changed by a mask-reveal with layered image movement.
- * Swipe, arrow keys, the index rail or the buttons move through the sequence.
+ * Working Spaces: a continuous horizontal exhibition track.
+ *
+ * Every slide stays mounted inside one clipped viewport. A transition is ONE timeline that moves
+ * the outgoing slide (0 → ∓100%) and the incoming slide (±100% → 0) together, so their edges
+ * always touch and the frame can never show a gap. Direction decides which side the incoming
+ * slide waits on, so previous/next, wrap-around and rail jumps all use the same mechanism.
+ * Input during a transition is queued as a net destination instead of overlapping or snapping it.
  */
 export function SpatialSlider({ items, label }: Props) {
   const [index, setIndex] = useState(0);
   const [open, setOpen] = useState(false);
   const slides = useRef<(HTMLDivElement | null)[]>([]);
   const tl = useRef<ReturnType<typeof gsapType.timeline> | null>(null);
-  const pointer = useRef<{ x: number; y: number; moved: boolean } | null>(null);
-  const current = useRef(0);
+  const pointer = useRef<{ x: number; y: number } | null>(null);
+  const current = useRef(0); // always the slide we are on, or travelling to
+  const busy = useRef(false);
+  const queued = useRef<{ to: number; dir: 1 | -1 } | null>(null);
+  const goRef = useRef<(to: number, dir?: 1 | -1) => void>(() => {});
 
-  const go = (to: number, dir?: 1 | -1) => {
-    const n = ((to % items.length) + items.length) % items.length;
-    if (n === current.current) return;
-    const d = dir ?? (n > current.current ? 1 : -1);
-    const from = slides.current[current.current];
-    const next = slides.current[n];
-    current.current = n;
-    setIndex(n);
-    if (!from || !next) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const { gsap } = registerGsap();
-    tl.current?.progress(1).kill();
-    if (reduce) return; // class-driven visibility handles the swap instantly
-    const nextImg = next.querySelector("[data-slide-img]");
-    const fromImg = from.querySelector("[data-slide-img]");
-    gsap.set(from, { opacity: 1, zIndex: 10 });
-    gsap.set(next, { opacity: 1, zIndex: 20, clipPath: d > 0 ? "inset(0 0 0 100%)" : "inset(0 100% 0 0)" });
-    tl.current = gsap
-      .timeline({
-        defaults: { ease: "power3.inOut" },
-        onComplete: () => { gsap.set([from, next], { clearProps: "all" }); },
-      })
-      .to(next, { clipPath: "inset(0 0 0 0)", duration: 1.0 }, 0)
-      .fromTo(nextImg, { scale: 1.22, xPercent: d * 6 }, { scale: 1, xPercent: 0, duration: 1.5, ease: "power3.out" }, 0)
-      .to(fromImg, { xPercent: d * -10, scale: 1.06, duration: 1.1 }, 0);
-  };
+  const go = useCallback(
+    (to: number, dir?: 1 | -1) => {
+      const n = mod(to, items.length);
+      const from = current.current;
+      const d: 1 | -1 = dir ?? (n > from ? 1 : -1);
+      if (busy.current) {
+        // mid-transition: remember where the visitor wants to end up (every press counts, but we
+        // make one clean move to the final slide rather than stacking overlapping animations)
+        queued.current = n === from ? null : { to: n, dir: d };
+        return;
+      }
+      if (n === from) return;
+      current.current = n;
+      setIndex(n);
+
+      const outgoing = slides.current[from];
+      const incoming = slides.current[n];
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduce || !outgoing || !incoming) return; // class-driven visibility swaps instantly
+
+      const { gsap } = registerGsap();
+      const outImg = outgoing.querySelector("[data-slide-img]");
+      const inImg = incoming.querySelector("[data-slide-img]");
+      busy.current = true;
+      // park the incoming slide flush against the outgoing one, on the side we are travelling toward
+      gsap.set(outgoing, { opacity: 1, zIndex: 1, xPercent: 0 });
+      gsap.set(incoming, { opacity: 1, zIndex: 2, xPercent: d * 100 });
+      gsap.set(inImg, { xPercent: d * PARALLAX });
+      tl.current = gsap
+        .timeline({
+          defaults: { duration: DURATION, ease: "power3.inOut" },
+          onComplete: () => {
+            gsap.set([outgoing, incoming], { clearProps: "transform,opacity,zIndex" });
+            gsap.set([outImg, inImg], { clearProps: "transform" });
+            busy.current = false;
+            const q = queued.current;
+            queued.current = null;
+            if (q) goRef.current(q.to, q.dir);
+          },
+        })
+        .to(outgoing, { xPercent: -d * 100 }, 0)
+        .to(incoming, { xPercent: 0 }, 0)
+        .to(outImg, { xPercent: -d * PARALLAX }, 0)
+        .to(inImg, { xPercent: 0 }, 0);
+    },
+    [items.length],
+  );
+
+  useEffect(() => { goRef.current = go; }, [go]);
+
+  const step = (d: 1 | -1) => go((queued.current?.to ?? current.current) + d, d);
+
+  useEffect(() => () => { tl.current?.kill(); }, []);
 
   const onKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "ArrowRight") { e.preventDefault(); go(index + 1, 1); }
-    if (e.key === "ArrowLeft") { e.preventDefault(); go(index - 1, -1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
   };
 
   const item = items[index];
@@ -68,15 +110,14 @@ export function SpatialSlider({ items, label }: Props) {
           aria-label={`${label} — use arrow keys or swipe`}
           tabIndex={0}
           onKeyDown={onKeyDown}
-          onPointerDown={(e) => { pointer.current = { x: e.clientX, y: e.clientY, moved: false }; }}
+          onPointerDown={(e) => { pointer.current = { x: e.clientX, y: e.clientY }; }}
           onPointerUp={(e) => {
             const p = pointer.current;
             pointer.current = null;
             if (!p) return;
             const dx = e.clientX - p.x, dy = e.clientY - p.y;
             if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-              p.moved = true;
-              go(index + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+              step(dx < 0 ? 1 : -1);
             }
           }}
           className="on-image relative aspect-[4/5] touch-pan-y overflow-hidden bg-sand md:aspect-[16/9] md:max-h-[82svh] md:w-full"
@@ -89,7 +130,7 @@ export function SpatialSlider({ items, label }: Props) {
               role="group"
               aria-roledescription="slide"
               aria-label={`${i + 1} of ${items.length}: ${it.caption}`}
-              className={cn("absolute inset-0", i === index ? "z-10 opacity-100" : "pointer-events-none z-0 opacity-0")}
+              className={cn("absolute inset-0 overflow-hidden will-change-transform", i === index ? "z-10 opacity-100" : "pointer-events-none z-0 opacity-0")}
             >
               <button
                 type="button"
@@ -98,7 +139,7 @@ export function SpatialSlider({ items, label }: Props) {
                 onClick={() => setOpen(true)}
                 className="group absolute inset-0 block cursor-zoom-in"
               >
-                <div data-slide-img className="absolute inset-0">
+                <div data-slide-img className="absolute inset-0 scale-[1.06]">
                   <ImageFrame image={it} aspect={false} hoverZoom sizes="(min-width: 768px) 78vw, 100vw" className="absolute inset-0" />
                 </div>
                 <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-charcoal/55 to-transparent" />
@@ -132,10 +173,10 @@ export function SpatialSlider({ items, label }: Props) {
             </li>
           ))}
           <li className="hidden items-center gap-2 pt-6 md:flex">
-            <button type="button" onClick={() => go(index - 1, -1)} aria-label="Previous space" className="grid size-11 place-items-center rounded-full border border-charcoal/30 transition-colors hover:border-olive hover:bg-olive hover:text-ivory">
+            <button type="button" onClick={() => step(-1)} aria-label="Previous space" className="grid size-11 place-items-center rounded-full border border-charcoal/30 transition-colors hover:border-olive hover:bg-olive hover:text-ivory">
               <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M13 8H3m4-4L3 8l4 4" /></svg>
             </button>
-            <button type="button" onClick={() => go(index + 1, 1)} aria-label="Next space" className="grid size-11 place-items-center rounded-full border border-charcoal/30 transition-colors hover:border-olive hover:bg-olive hover:text-ivory">
+            <button type="button" onClick={() => step(1)} aria-label="Next space" className="grid size-11 place-items-center rounded-full border border-charcoal/30 transition-colors hover:border-olive hover:bg-olive hover:text-ivory">
               <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
             </button>
           </li>
