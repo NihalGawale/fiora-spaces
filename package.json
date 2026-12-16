@@ -13,12 +13,14 @@
   "dependencies": {
     "gsap": "^3.15.1",
     "next": "16.5.1",
+    "nodemailer": "^10.6.7",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
+    "@types/nodemailer": "^8.0.2",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
@@ -27,5 +29,5 @@
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   },
-  "description": "Fiora Spaces \u2014 an interactive architecture & interiors exhibition (Next.js, GSAP)."
+  "description": "Fiora Spaces — an interactive architecture & interiors exhibition (Next.js, GSAP)."
 }

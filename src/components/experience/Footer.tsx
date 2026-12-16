@@ -32,6 +32,7 @@ export function Footer() {
       </div>
       <div className="mt-12 flex flex-col gap-2 border-t border-ivory/15 pt-6 text-xs text-ivory/65 md:flex-row md:justify-between">
         <p>© Fiora Spaces. All rights reserved.</p>
+        <p>City names: <a className="underline underline-offset-4 hover:text-sunflower" href="https://www.geonames.org" target="_blank" rel="noopener noreferrer">GeoNames</a>, <a className="underline underline-offset-4 hover:text-sunflower" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
         {siteConfig.showConceptNote && <p>Imagery shown is illustrative — design concepts and studies, not completed client projects.</p>}
       </div>
     </footer>

@@ -87,10 +87,13 @@ time (no runtime request to Google). No brand font files were supplied. To use l
 ## Enquiry form
 
 The form posts to `/api/enquiry`, which validates server-side (plus a honeypot and a small per-instance rate limit) and then hands
-the message to **one** provider you configure:
+the message to the first provider that is fully configured:
 
+* **SMTP** (e.g. a Hostinger mailbox) — `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `ENQUIRY_TO_EMAIL`
 * **Resend** — `RESEND_API_KEY`, `ENQUIRY_TO_EMAIL`, `ENQUIRY_FROM_EMAIL`
 * **Webhook** — `ENQUIRY_WEBHOOK_URL` (Formspree, Make, Zapier, n8n …)
+
+For this site enquiries go to `info@fioraspaces.com` (`ENQUIRY_TO_EMAIL`), sent through that mailbox's SMTP; the setup notes are in `.env.example`.
 
 The visitor sees “Thank you” **only** when the provider accepted the message. With nothing configured the API answers `503 not_configured`
 and the UI states plainly that the message was **not** sent — it never pretends. See `.env.example`.
