@@ -4,6 +4,7 @@ import { Fraunces, Manrope } from "next/font/google";
 import { siteConfig } from "@/data/site";
 import { jsonLdString, siteJsonLd } from "@/lib/seo";
 import { Analytics } from "@/components/analytics/Analytics";
+import { gaMeasurementId } from "@/lib/analytics-id";
 import "./globals.css";
 
 /*
@@ -48,7 +49,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(siteJsonLd()) }} />
         <Suspense fallback={null}>
-          <Analytics />
+          <Analytics id={gaMeasurementId()} />
         </Suspense>
       </body>
     </html>

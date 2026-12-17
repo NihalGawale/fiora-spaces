@@ -115,7 +115,7 @@ is set. There is no public studio address, and none is published. The service ar
   `services.ts` / `homeUpdated` in `site.ts` when content genuinely changes). `robots.ts` allows everything except `/api/`.
 - **Journal:** `src/data/journal.ts` holds published articles only. While it is empty `/journal` returns 404 and is not linked or
   listed anywhere. Topics and outlines: `SEO_CONTENT_ROADMAP.md`.
-- **Analytics:** GA4 loads only when `NEXT_PUBLIC_GA_MEASUREMENT_ID` is set **and** the visitor allows it (`GA4_SETUP.md`).
+- **Analytics:** GA4 loads only when `NEXT_GA_MEASUREMENT_ID` is set **and** the visitor allows it (`GA4_SETUP.md`).
 - **Links:** internal links are plain anchors (full page loads) on purpose, so the homepage's scroll animations always start clean
   and no hidden copy of a previous page stays in the DOM.
 - Docs: `SEO_AUDIT.md`, `SEO_KEYWORD_STRATEGY.md`, `SEARCH_CONSOLE_SETUP.md`, `GA4_SETUP.md`, `LOCAL_SEO_SETUP.md`,

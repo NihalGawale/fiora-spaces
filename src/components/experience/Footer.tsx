@@ -4,6 +4,7 @@ import { serviceNav } from "@/data/services";
 import { publishedArticles } from "@/data/journal";
 import { Wordmark } from "@/components/ui/Wordmark";
 import { AnalyticsSettingsButton } from "@/components/analytics/Analytics";
+import { gaMeasurementId } from "@/lib/analytics-id";
 
 const link = "inline-block py-1 underline-offset-4 hover:text-sunflower hover:underline";
 const heading = "eyebrow mb-3 text-ivory/60";
@@ -60,7 +61,7 @@ export function Footer({ home = false }: { home?: boolean }) {
         <p>© Fiora Spaces. All rights reserved.</p>
         <p>City names: <a className="underline underline-offset-4 hover:text-sunflower" href="https://www.geonames.org" target="_blank" rel="noopener noreferrer">GeoNames</a>, <a className="underline underline-offset-4 hover:text-sunflower" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
         {siteConfig.showConceptNote && <p>Imagery shown is illustrative — design concepts and studies, not completed client projects.</p>}
-        <AnalyticsSettingsButton className="text-left underline underline-offset-4 hover:text-sunflower" />
+        {gaMeasurementId() && <AnalyticsSettingsButton className="text-left underline underline-offset-4 hover:text-sunflower" />}
       </div>
     </footer>
   );

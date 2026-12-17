@@ -3,20 +3,23 @@
 import { useEffect, useSyncExternalStore } from "react";
 import Script from "next/script";
 import { usePathname } from "next/navigation";
-import { GA_ID, getConsent, setConsent, subscribeConsent, track, type Consent } from "@/lib/analytics";
+import { configureAnalytics, getConsent, setConsent, subscribeConsent, track, type Consent } from "@/lib/analytics";
 
 const SERVER = "server" as const;
 
 /**
  * Loads GA4 only when a measurement ID is configured AND the visitor has allowed it.
+ * `id` comes from the server (gaMeasurementId() in the root layout).
  * Without an ID this renders nothing at all: no banner, no script, no listeners.
  */
-export function Analytics() {
-  if (!GA_ID) return null;
-  return <AnalyticsInner id={GA_ID} />;
+export function Analytics({ id }: { id?: string }) {
+  if (!id) return null;
+  return <AnalyticsInner id={id} />;
 }
 
 function AnalyticsInner({ id }: { id: string }) {
+  // set before any effect below runs, so their events go out with the right ID
+  configureAnalytics(id);
   const consent = useSyncExternalStore<Consent | typeof SERVER>(subscribeConsent, getConsent, () => SERVER);
   const pathname = usePathname();
 
@@ -66,9 +69,8 @@ function AnalyticsInner({ id }: { id: string }) {
   );
 }
 
-/** Footer control to change the choice later. Renders nothing without a measurement ID. */
+/** Footer control to change the choice later. The footer renders it only when an ID is configured. */
 export function AnalyticsSettingsButton({ className }: { className?: string }) {
-  if (!GA_ID) return null;
   return (
     <button type="button" className={className} onClick={() => setConsent(null)}>
       Analytics preferences

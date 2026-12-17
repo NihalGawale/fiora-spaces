@@ -6,7 +6,7 @@ The integration is in the code and **switched off**. It needs one real value fro
 
 | Behaviour | Detail |
 |---|---|
-| Off by default | Without `NEXT_PUBLIC_GA_MEASUREMENT_ID` there is no analytics code, no banner and no request to Google. The value must look like `G-XXXXXXXXXX`, otherwise it is ignored |
+| Off by default | Without `NEXT_GA_MEASUREMENT_ID` there is no analytics code, no banner and no request to Google. The value must look like `G-XXXXXXXXXX`, otherwise it is ignored |
 | Consent first | With an ID set, visitors see a small notice and choose **Allow** or **No thanks**. Google's script loads only after **Allow**. The choice is remembered in the browser, and "Analytics preferences" in the footer reopens it |
 | No personal data | Events never include names, emails, phone numbers, cities or the enquiry text |
 | One page view per page | Sent by the site itself on every page load (`send_page_view` is off, so nothing is counted twice) |
@@ -46,7 +46,7 @@ This was verified locally with a test ID, with all requests to Google blocked. T
 
 Measurement IDs are public, not secret. Even so, they belong in configuration, not in code.
 
-- **Vercel (production):** Project → **Settings → Environment Variables** → add `NEXT_PUBLIC_GA_MEASUREMENT_ID` = your ID, environment **Production** (add *Preview* only if you want preview traffic counted). Then **redeploy** (Deployments → ⋯ → Redeploy). `NEXT_PUBLIC_` values are built into the page, so changing the variable without a redeploy has no effect.
+- **Vercel (production):** Project → **Settings → Environment Variables** → add `NEXT_GA_MEASUREMENT_ID` = your ID, environment **Production** (add *Preview* only if you want preview traffic counted). Then **redeploy** (Deployments → ⋯ → Redeploy). The server reads the value when the pages are built, so changing the variable without a redeploy has no effect.
 - **Local (optional):** add the same line to `.env.local` and restart `next dev`. Usually you want local visits *not* counted, so you can leave it unset locally.
 
 ### 4. Mark conversions and add custom dimensions
