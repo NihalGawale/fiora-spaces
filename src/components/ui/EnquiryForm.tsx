@@ -7,6 +7,7 @@ import { EMAIL_RE, PHONE_EMPTY_MESSAGE, PHONE_INVALID_MESSAGE, checkPhone } from
 import { Button } from "./Button";
 import { ComboBox } from "./ComboBox";
 import { cn } from "@/lib/utils";
+import { track } from "@/lib/analytics";
 
 type Status = "idle" | "sending" | "sent" | "error" | "unavailable";
 type Fields = { name: string; email: string; phone: string; projectType: ProjectType | ""; state: string; city: string; brief: string };
@@ -36,10 +37,15 @@ function validate(f: Fields) {
  * Posts to /api/enquiry. The success state is shown ONLY when the server confirms the
  * message was handed to a delivery provider. If delivery is not configured the visitor is
  * told plainly that nothing was sent.
+ *
+ * Analytics (only if configured and allowed): `form_start` on the first interaction and
+ * `form_submit` only after the server confirms delivery. Neither carries anything the visitor typed.
  */
-export function EnquiryForm() {
+export function EnquiryForm({ defaultProjectType }: { defaultProjectType?: ProjectType } = {}) {
   const uid = useId();
-  const [f, setF] = useState<Fields>(empty);
+  const initial: Fields = { ...empty, projectType: defaultProjectType ?? "" };
+  const [f, setF] = useState<Fields>(initial);
+  const started = useRef(false);
   const [errors, setErrors] = useState<Partial<Record<keyof Fields, string>>>({});
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
@@ -93,8 +99,10 @@ export function EnquiryForm() {
       });
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; message?: string };
       if (res.ok && data.ok) {
+        track("form_submit", { form_name: "enquiry", project_type: f.projectType, page_path: window.location.pathname });
         setStatus("sent");
-        setF(empty);
+        setF(initial);
+        started.current = false;
       } else if (data.error === "not_configured") {
         setStatus("unavailable");
         setMessage("This enquiry form isn’t connected to an inbox yet, so your message has not been sent.");
@@ -129,7 +137,16 @@ export function EnquiryForm() {
   const label = "eyebrow mb-2 block text-charcoal";
 
   return (
-    <form onSubmit={submit} noValidate className="grid grid-cols-1 gap-5 md:grid-cols-2">
+    <form
+      onSubmit={submit}
+      noValidate
+      onFocusCapture={() => {
+        if (started.current) return;
+        started.current = true;
+        track("form_start", { form_name: "enquiry", page_path: window.location.pathname });
+      }}
+      className="grid grid-cols-1 gap-5 md:grid-cols-2"
+    >
       <div>
         <label htmlFor={`${uid}-name`} className={label}>Name</label>
         <input {...field("name")} name="name" autoComplete="name" required className={input} value={f.name} onChange={(e) => set("name", e.target.value)} />

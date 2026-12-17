@@ -154,7 +154,7 @@ export function SpatialSlider({ items, label }: Props) {
                     and there are no hard letterbox bars. Only the backdrop is overscanned for parallax. */}
                 <div data-slide-img className="absolute inset-0">
                   <div aria-hidden="true" className="absolute inset-0 scale-[1.25] blur-2xl brightness-[0.8] saturate-[0.9]">
-                    <ImageFrame image={it} aspect={false} sizes="25vw" className="absolute inset-0" />
+                    <ImageFrame image={it} decorative aspect={false} sizes="25vw" className="absolute inset-0" />
                   </div>
                   <ImageFrame image={it} aspect={false} fit="contain" sizes="(min-width: 768px) 78vw, 100vw" className="absolute inset-0" />
                 </div>

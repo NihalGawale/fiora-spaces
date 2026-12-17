@@ -8,7 +8,11 @@ import { AboutFiora } from "./AboutFiora";
 import { Contact } from "./Contact";
 import { Footer } from "./Footer";
 
-/** The whole journey, in order: Entrance → Living → Working → Materials → Explorations → About → Contact. */
+/**
+ * The whole journey, in order: Entrance → Living → Working → Materials → About → Contact.
+ * Design Explorations is switched off: to restore it, uncomment it here, add it back to
+ * `chapters` in data/experiences.ts and renumber About / Contact.
+ */
 export function Exhibition() {
   return (
     <>
@@ -22,7 +26,7 @@ export function Exhibition() {
         <AboutFiora />
         <Contact />
       </main>
-      <Footer />
+      <Footer home />
     </>
   );
 }

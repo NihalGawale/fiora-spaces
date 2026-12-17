@@ -81,7 +81,7 @@ export function ExhibitionNavigation() {
         <nav aria-label="Primary" className={cn(pill, "pointer-events-auto hidden items-center gap-1 py-1.5 pl-3 pr-2 md:flex")}>
           <ul className="flex items-center">
             {links.map((l) => {
-              const on = (l.id === "living" && ["living", "working", "materials", "explorations"].includes(active)) || l.id === active;
+              const on = (l.id === "living" && ["living", "working", "materials"].includes(active)) || l.id === active;
               return (
                 <li key={l.id}>
                   <a

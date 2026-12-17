@@ -4,8 +4,9 @@ import { MinimalCaption } from "@/components/ui/MinimalCaption";
 import { Reveal } from "@/components/animations/ImageReveal";
 import { Parallax } from "@/components/animations/Parallax";
 import { NaturalGeometry } from "@/components/animations/NaturalGeometry";
+import { ArrowLink } from "@/components/ui/ArrowLink";
 
-/** Experience 05 — brief, human, one photograph. */
+/** Experience 04 — brief, human, one photograph. */
 export function AboutFiora() {
   return (
     <section id={about.id} data-chapter={about.label} aria-labelledby="about-heading" className="relative overflow-hidden bg-sand py-24 md:py-40">
@@ -32,6 +33,7 @@ export function AboutFiora() {
             {about.headline}
           </h2>
           <p className="mt-8 max-w-xl text-lg leading-relaxed text-charcoal/80">{about.body}</p>
+          <ArrowLink href="/interior-designers-nagpur" className="mt-8">How we work as interior designers in Nagpur</ArrowLink>
         </Reveal>
       </div>
     </section>

@@ -29,5 +29,5 @@
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   },
-  "description": "Fiora Spaces — an interactive architecture & interiors exhibition (Next.js, GSAP)."
+  "description": "Fiora Spaces — an interactive interior design exhibition (Next.js, GSAP)."
 }

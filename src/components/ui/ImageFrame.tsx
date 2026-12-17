@@ -15,6 +15,8 @@ interface Props {
   fit?: "cover" | "contain";
   /** Encoder quality for the optimised copy (75 default; 90 for full-bleed photographs). */
   quality?: 75 | 90;
+  /** A purely decorative copy (e.g. a blurred backdrop): empty alt so it is not announced twice. */
+  decorative?: boolean;
   className?: string;
   imgClassName?: string;
   objectPosition?: string;
@@ -24,7 +26,7 @@ interface Props {
  * Every photograph on the site goes through here: space is reserved up-front (no layout
  * shift), the dominant tone shows while it loads, and below-the-fold images lazy-load.
  */
-export function ImageFrame({ image, sizes, aspect = true, preload = false, hoverZoom = false, fit = "cover", quality, className, imgClassName, objectPosition }: Props) {
+export function ImageFrame({ image, sizes, aspect = true, preload = false, hoverZoom = false, fit = "cover", quality, decorative = false, className, imgClassName, objectPosition }: Props) {
   return (
     <div
       // when `aspect` is off the caller positions the frame (e.g. "absolute inset-0")
@@ -33,7 +35,7 @@ export function ImageFrame({ image, sizes, aspect = true, preload = false, hover
     >
       <Image
         src={image.src}
-        alt={image.alt}
+        alt={decorative ? "" : image.alt}
         fill
         sizes={sizes}
         quality={quality}

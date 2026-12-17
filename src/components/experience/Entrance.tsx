@@ -84,12 +84,15 @@ export function Entrance() {
 
       <div ref={copy} className="on-image absolute inset-x-0 bottom-0 flex flex-col gap-6 px-6 pb-[max(2.5rem,env(safe-area-inset-bottom))] md:flex-row md:items-end md:justify-between md:px-[calc(4vw+16px)] md:pb-[calc(7vh+16px)]">
         <div className="max-w-3xl">
-          <p className="eyebrow mb-5 flex items-center gap-3 text-white">
-            <span aria-hidden="true" className="size-1.5 rounded-full bg-sunflower" />
-            {entrance.discipline}
-          </p>
-          <h1 id="entrance-heading" className="text-[clamp(2.5rem,6.2vw,5.75rem)] leading-[1] text-white">
-            {entrance.headline}
+          {/* One H1 made of what is already visible: the studio-and-city line, then the brand statement.
+              Nothing is hidden except a pause for screen readers between the two parts. */}
+          <h1 id="entrance-heading" className="text-white">
+            <span className="eyebrow mb-5 flex items-center gap-3">
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-sunflower" />
+              {entrance.discipline}
+            </span>
+            <span className="sr-only"> — </span>
+            <span className="block text-[clamp(2.5rem,6.2vw,5.75rem)] leading-[1]">{entrance.headline}</span>
           </h1>
         </div>
         <div>

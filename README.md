@@ -1,6 +1,6 @@
 # Fiora Spaces
 
-An interactive **architecture & interiors exhibition** for Fiora Spaces (Nagpur, India): large images,
+An interactive **interior design exhibition** for Fiora Spaces (Nagpur, India): large images,
 minimal words, natural geometry and thoughtful movement.
 
 **Stack:** Next.js 16 (App Router, Cache Components) · React 19 · TypeScript · Tailwind CSS v4 · GSAP + ScrollTrigger + ScrollToPlugin
@@ -98,14 +98,28 @@ For this site enquiries go to `info@fioraspaces.com` (`ENQUIRY_TO_EMAIL`), sent 
 The visitor sees “Thank you” **only** when the provider accepted the message. With nothing configured the API answers `503 not_configured`
 and the UI states plainly that the message was **not** sent — it never pretends. See `.env.example`.
 
-Contact details (email, phone, WhatsApp, Instagram) are read from `NEXT_PUBLIC_*` variables and appear in the contact section and footer
-only when set. No contact details are hard-coded.
+Contact details live in `src/data/site.ts`. The owner-confirmed email (`info@fioraspaces.com`), phone (`+91 7219591231`) and
+Instagram profile are the defaults (an env variable can override them). WhatsApp is shown only if `NEXT_PUBLIC_WHATSAPP_NUMBER`
+is set. There is no public studio address, and none is published. The service area is Nagpur only.
 
 ## SEO
 
-Title/description, Open Graph + Twitter card (generated `opengraph-image`), `icon.svg`, canonical `/`, `robots.txt`, `sitemap.xml`, semantic
-headings (one `h1`, one `h2` per chapter) and `ProfessionalService` JSON-LD containing only facts we have (name, city-level location,
-service areas, and contact details if configured). Set `NEXT_PUBLIC_SITE_URL` to the real domain.
+- **Pages:** the immersive homepage plus five service pages — `/interior-designers-nagpur`, `/residential-interiors-nagpur`,
+  `/office-interiors-nagpur`, `/wooden-flooring-nagpur`, `/custom-furniture-nagpur`. Their copy is in `src/data/services.ts`
+  (one object per page) and the layout is `src/components/content/ServicePage.tsx`.
+- **Metadata:** every page calls `pageMetadata()` (`src/lib/seo.ts`): unique title/description, self-referencing canonical,
+  Open Graph/Twitter, plus a per-route generated `opengraph-image`.
+- **Structured data:** site-wide `ProfessionalService` + `WebSite` (layout); `WebPage` + `BreadcrumbList` + `Service` on each service
+  page; `BlogPosting` on journal articles. Confirmed facts only (name, email, verified phone, Instagram, Nagpur) — no street address, hours, ratings or reviews.
+- **Sitemap / robots:** `src/app/sitemap.ts` lists canonical pages with real `lastModified` dates (change `updated` in
+  `services.ts` / `homeUpdated` in `site.ts` when content genuinely changes). `robots.ts` allows everything except `/api/`.
+- **Journal:** `src/data/journal.ts` holds published articles only. While it is empty `/journal` returns 404 and is not linked or
+  listed anywhere. Topics and outlines: `SEO_CONTENT_ROADMAP.md`.
+- **Analytics:** GA4 loads only when `NEXT_PUBLIC_GA_MEASUREMENT_ID` is set **and** the visitor allows it (`GA4_SETUP.md`).
+- **Links:** internal links are plain anchors (full page loads) on purpose, so the homepage's scroll animations always start clean
+  and no hidden copy of a previous page stays in the DOM.
+- Docs: `SEO_AUDIT.md`, `SEO_KEYWORD_STRATEGY.md`, `SEARCH_CONSOLE_SETUP.md`, `GA4_SETUP.md`, `LOCAL_SEO_SETUP.md`,
+  `SEO_CONTENT_ROADMAP.md`, `SEO_MONTHLY_REPORT_TEMPLATE.md`.
 
 ## Git & GitHub
 

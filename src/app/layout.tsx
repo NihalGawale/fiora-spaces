@@ -1,6 +1,9 @@
+import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Manrope } from "next/font/google";
 import { siteConfig } from "@/data/site";
+import { jsonLdString, siteJsonLd } from "@/lib/seo";
+import { Analytics } from "@/components/analytics/Analytics";
 import "./globals.css";
 
 /*
@@ -17,25 +20,18 @@ const fraunces = Fraunces({
 });
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
 
-const title = `${siteConfig.name} — ${siteConfig.tagline}`;
-
+/*
+ * Site-wide defaults only. Each page sets its own title, description, canonical and social
+ * tags through `pageMetadata()` (src/lib/seo.ts), so no page inherits another page's canonical.
+ * Indexing is the default, so no robots tag is set here (404 pages get Next's own noindex).
+ */
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  title: { default: title, template: `%s · ${siteConfig.name}` },
+  title: { default: siteConfig.name, template: `%s | ${siteConfig.name}` },
   description: siteConfig.description,
   applicationName: siteConfig.name,
-  alternates: { canonical: "/" },
-  keywords: ["interior design Nagpur", "architecture studio India", "office interior design", "residential interiors", "wooden flooring", "custom furniture"],
-  openGraph: {
-    type: "website",
-    locale: "en_IN",
-    url: "/",
-    siteName: siteConfig.name,
-    title,
-    description: siteConfig.description,
-  },
-  twitter: { card: "summary_large_image", title, description: siteConfig.description },
-  robots: { index: true, follow: true },
+  openGraph: { type: "website", locale: "en_IN", siteName: siteConfig.name },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
@@ -44,27 +40,16 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-// Only facts we actually have: name, city-level location and any contact details that are configured.
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: siteConfig.name,
-  description: siteConfig.description,
-  url: siteConfig.url,
-  areaServed: { "@type": "Country", name: siteConfig.country },
-  address: { "@type": "PostalAddress", addressLocality: siteConfig.locality, addressRegion: siteConfig.region, addressCountry: siteConfig.countryCode },
-  knowsAbout: ["Residential interior design", "Commercial interior design", "Office interior design", "Wooden flooring", "Custom furniture"],
-  ...(siteConfig.contact.email ? { email: siteConfig.contact.email } : {}),
-  ...(siteConfig.contact.phone ? { telephone: siteConfig.contact.phone } : {}),
-};
-
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en-IN" className={`${fraunces.variable} ${manrope.variable} h-full`}>
       <body className="min-h-full">
         <a href="#main" className="skip-link">Skip to content</a>
         {children}
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(siteJsonLd()) }} />
+        <Suspense fallback={null}>
+          <Analytics />
+        </Suspense>
       </body>
     </html>
   );

@@ -6,19 +6,18 @@ export interface Chapter {
   nav: string;
 }
 
-/** Order here is the order of the journey. */
+/** Order here is the order of the journey. (Design Explorations is not shown at present, so it has no chapter.) */
 export const chapters: Chapter[] = [
   { id: "entrance", nav: "Entrance" },
   { id: "living", nav: "Living Spaces" },
   { id: "working", nav: "Working Spaces" },
   { id: "materials", nav: "Materials" },
-  { id: "explorations", nav: "Explorations" },
   { id: "about", nav: "About" },
   { id: "contact", nav: "Contact" },
 ];
 
 export const entrance = {
-  discipline: "ARCHITECTURE · INTERIORS · INDIA",
+  discipline: "Interior design studio · Nagpur",
   headline: "Spaces shape the way we feel.",
   enter: "Enter experience",
 };
@@ -56,6 +55,7 @@ export const materials = {
   items: [images.chevron1, images.stone1, images.linen1, images.joinery1, images.brass1] as ImageAsset[],
 };
 
+/** Not currently shown (see Exhibition.tsx). */
 export const explorationsCopy = {
   id: "explorations",
   number: "04",
@@ -66,7 +66,7 @@ export const explorationsCopy = {
 
 export const about = {
   id: "about",
-  number: "05",
+  number: "04",
   label: "About Fiora Spaces",
   headline: "We believe a space should feel right for the people who use it.",
   body: "Whether it’s a home or a workplace, every space has its own story. We bring together thoughtful design, materials and execution to create environments that feel personal, functional and considered.",
@@ -75,7 +75,7 @@ export const about = {
 
 export const contact = {
   id: "contact",
-  number: "06",
+  number: "05",
   label: "Contact",
   headline: "Have a space in mind?",
   body: "We’d love to hear about it.",

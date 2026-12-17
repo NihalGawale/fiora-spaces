@@ -5,12 +5,12 @@ import { EnquiryForm } from "@/components/ui/EnquiryForm";
 import { NaturalGeometry } from "@/components/animations/NaturalGeometry";
 import { Reveal } from "@/components/animations/ImageReveal";
 
-/** Experience 06 — a warm closing image and a working enquiry form. */
+/** Experience 05 — a warm closing image and a working enquiry form. */
 export function Contact() {
-  const { email, phone, whatsapp } = siteConfig.contact;
-  const hasDetails = Boolean(email || phone || whatsapp);
+  const { email, phone, whatsapp, instagram } = siteConfig.contact;
+  const hasDetails = Boolean(email || phone || whatsapp || instagram);
   return (
-    <section id={contact.id} data-chapter={contact.label} aria-labelledby="contact-heading" className="relative overflow-hidden bg-ivory">
+    <section id={contact.id} data-chapter={contact.label} data-analytics-area="contact" aria-labelledby="contact-heading" className="relative overflow-hidden bg-ivory">
       <div className="on-image absolute inset-x-0 top-0 h-[78svh] md:inset-0 md:h-full">
         <ImageFrame image={contact.image} aspect={false} sizes="100vw" className="absolute inset-0" objectPosition="50% 60%" />
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-charcoal/45 via-charcoal/25 to-ivory md:bg-gradient-to-r md:from-charcoal/70 md:via-charcoal/25 md:to-charcoal/10" />
@@ -37,6 +37,13 @@ export function Contact() {
               {phone && (
                 <li>
                   <a className="underline decoration-sunflower decoration-2 underline-offset-4 hover:decoration-white" href={`tel:${phone.replace(/[^\d+]/g, "")}`}>{phone}</a>
+                </li>
+              )}
+              {instagram && (
+                <li>
+                  <a className="underline decoration-sunflower decoration-2 underline-offset-4 hover:decoration-white" href={instagram} target="_blank" rel="noopener noreferrer">
+                    Instagram <span className="sr-only">(opens in a new tab)</span>
+                  </a>
                 </li>
               )}
               {whatsapp && (
