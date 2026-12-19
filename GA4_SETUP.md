@@ -9,7 +9,7 @@ The integration is in the code and **switched off**. It needs one real value fro
 | Off by default | Without `NEXT_GA_MEASUREMENT_ID` there is no analytics code, no banner and no request to Google. The value must look like `G-XXXXXXXXXX`, otherwise it is ignored |
 | Consent first | With an ID set, visitors see a small notice and choose **Allow** or **No thanks**. Google's script loads only after **Allow**. The choice is remembered in the browser, and "Analytics preferences" in the footer reopens it |
 | No personal data | Events never include names, emails, phone numbers, cities or the enquiry text |
-| One page view per page | Sent by the site itself on every page load (`send_page_view` is off, so nothing is counted twice) |
+| One page view per page | Sent automatically by Google's tag when it starts on each page (every internal link is a full page load). The site sends no page view of its own, so nothing is counted twice |
 
 Code: `src/lib/analytics.ts` (consent and `track()`), `src/components/analytics/Analytics.tsx` (loader, banner, page views, link clicks).
 
@@ -17,7 +17,7 @@ Code: `src/lib/analytics.ts` (consent and `track()`), `src/components/analytics/
 
 | Event | When it fires | Parameters |
 |---|---|---|
-| `page_view` | Every page load, after consent | `page_path`, `page_location`, `page_title` |
+| `page_view` | Every page load, after consent (sent by Google's tag itself) | GA's standard page location, title and referrer |
 | `service_page_view` | Opening one of the five service pages | `service` (the page slug, e.g. `wooden-flooring-nagpur`) |
 | `form_start` | First interaction with an enquiry form | `form_name`, `page_path` |
 | `form_submit` | **Only after the server confirms the enquiry was delivered.** It does not fire on a failed submission or a validation error | `form_name`, `project_type`, `page_path` |

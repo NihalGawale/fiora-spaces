@@ -2,8 +2,7 @@
 
 import { useEffect, useSyncExternalStore } from "react";
 import Script from "next/script";
-import { usePathname } from "next/navigation";
-import { configureAnalytics, getConsent, setConsent, subscribeConsent, track, type Consent } from "@/lib/analytics";
+import { configureAnalytics, getConsent, setConsent, startAnalytics, subscribeConsent, track, type Consent } from "@/lib/analytics";
 
 const SERVER = "server" as const;
 
@@ -21,13 +20,11 @@ function AnalyticsInner({ id }: { id: string }) {
   // set before any effect below runs, so their events go out with the right ID
   configureAnalytics(id);
   const consent = useSyncExternalStore<Consent | typeof SERVER>(subscribeConsent, getConsent, () => SERVER);
-  const pathname = usePathname();
 
-  // one page_view per route (the first load included), only once allowed
+  // once allowed, start GA: its config sends this page's page_view (see ensureGtag)
   useEffect(() => {
-    if (consent !== "granted") return;
-    track("page_view", { page_path: pathname, page_location: window.location.href, page_title: document.title });
-  }, [pathname, consent]);
+    if (consent === "granted") startAnalytics();
+  }, [consent]);
 
   // email / phone link clicks anywhere on the site (no address or number is sent)
   useEffect(() => {

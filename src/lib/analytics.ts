@@ -66,7 +66,12 @@ function flush() {
   queued.forEach(([n, p]) => send(n, p));
 }
 
-/** Defines the standard gtag queue. gtag.js (loaded by <Analytics/>) processes it when it arrives. */
+/**
+ * Defines the standard gtag queue. gtag.js (loaded by <Analytics/>) processes it when it arrives.
+ * The page_view comes from GA itself when it reads this `config`: every internal link is a full
+ * page load, so that is exactly one per page. (A manual page_view on top of it was counted twice:
+ * GA sends its own even with send_page_view: false.)
+ */
 function ensureGtag() {
   const w = window as GtagWindow;
   if (!w.gtag) {
@@ -77,10 +82,14 @@ function ensureGtag() {
       w.dataLayer!.push(arguments);
     };
     w.gtag("js", new Date());
-    // page views are sent by <Analytics/> on every route change, so turn off the automatic one
-    w.gtag("config", gaId, { send_page_view: false });
+    w.gtag("config", gaId);
   }
   return w.gtag;
+}
+
+/** Starts GA for this page (and so its page_view). Only call once the visitor has allowed it. */
+export function startAnalytics() {
+  if (gaId && getConsent() === "granted") ensureGtag();
 }
 
 function send(name: string, params?: Params) {
